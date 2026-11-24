@@ -69,7 +69,7 @@ h3{font-size:24px;font-weight:700}
 .tags span{font:500 11.5px "JetBrains Mono",monospace;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.06);color:#c3cee0}
 .card .metric{font-weight:700;font-size:13px;color:#34d399}
 .card.sm{padding:18px;gap:8px}.card.sm h4{font-size:16px}.card.sm p{font-size:13.5px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .sk{padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .sk h4{font-size:15px;margin-bottom:14px;color:var(--a);font-family:"JetBrains Mono",monospace;font-weight:500}
 .sk div{display:flex;flex-wrap:wrap;gap:8px}
@@ -94,3 +94,6 @@ h3{font-size:24px;font-weight:700}
 
 .card .ico{font:700 14px 'JetBrains Mono',monospace;color:var(--a);letter-spacing:.02em}
 #flagship{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+
+.when{font:500 12.5px 'JetBrains Mono',monospace;color:var(--a);margin-bottom:6px}
+.photo img{width:200px;height:200px;object-fit:cover;border-radius:24px;border:1px solid var(--line);margin-top:28px;box-shadow:0 20px 50px -20px rgba(34,211,238,.4)}

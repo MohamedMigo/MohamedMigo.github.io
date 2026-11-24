@@ -1,5 +1,5 @@
 (function(){
-var GH="https://github.com/MohamedMigo/";
+var PHOTO="photo.jpg";var GH="https://github.com/MohamedMigo/";
 var flagship=[
  {n:"docuquery",c:"llm",i:"📚",d:"RAG question answering over your own documents with hybrid BM25 + TF-IDF retrieval, source citations, a CLI and a FastAPI service.",t:["Python","RAG","FastAPI"]},
  {n:"agent-kit",c:"llm",i:"🤖",d:"Minimal, safe tool-using AI agent loop (ReAct style) with pluggable LLM backends and tests.",t:["Python","Agents","Tests"]},
@@ -11,7 +11,7 @@ var flagship=[
  {n:"stream-anomaly",c:"data",i:"⚡",d:"Stream processing in pure Python: event-time windows, watermarks and EWMA anomaly detection.",t:["Streaming","Watermarks","Anomaly detection"],m:"Synthetic data"}
 ];
 var more=[
- ["Codeius","🌦️","AI rainfall risk planner for NASA Space Apps 2025, using NASA POWER, Open-Meteo and GIBS IMERG data."],
+ ["Codeius","🌦️","AI rainfall risk planner built for NASA Space Apps Challenge 2025, using NASA POWER, Open-Meteo and GIBS IMERG data."],
  ["Agentic_RAG_System","🧠","Agentic RAG system."],
  ["Corrective_RAG_System","🛠️","Corrective RAG system."],
  ["Course_QnA_RAG_System","🎓","Course Q&A with RAG."],
@@ -28,12 +28,27 @@ var more=[
  ["CSE233-MiniOS-TM","💾","Mini operating system project in C."]
 ];
 var skills={
- "Languages":["Python","SQL","C"],
- "ML & Deep Learning":["scikit-learn","Deep learning","Transformers","GANs","Computer Vision","NLP"],
- "LLM & RAG":["RAG","Agentic RAG","CrewAI","Hybrid retrieval"],
- "Data Engineering":["ETL","Kafka","Data warehousing","Data quality","Streaming"],
- "Serving & Quality":["FastAPI","REST APIs","Testing","CLI tools","Git & GitHub"]
+ "Languages":["Python","C++","Java","SQL","Bash"],
+ "AI & Computer Vision":["PyTorch","TensorFlow","Scikit-learn","YOLO","OpenCV","CNNs","Hyperparameter tuning"],
+ "Data Engineering & Analysis":["Apache Kafka","ETL pipelines","Pandas","NumPy","Feature engineering","Matplotlib","Seaborn"],
+ "Software Engineering":["OOP","Data structures & algorithms","Git/GitHub","Linux","Java Swing","FastAPI"],
+ "LLM & RAG":["RAG","Agentic RAG","CrewAI","Hybrid retrieval"]
 };
+var cvp=[
+ ["Road Damage Detection & Assessment","Trained a YOLO model to find and classify cracks, potholes and other road surface defects in real time, with custom datasets and augmentation tuned for embedded inference speed.",["Python","YOLO","OpenCV"],"Road-Surface-Diagnostics-AI"],
+ ["AI Clinical Decision Support System","Predictive diagnostic model on multi-feature clinical datasets.",["Python","Scikit-learn","TensorFlow"],null,"1st place, AMR Scientific Conference"],
+ ["AI-Powered Exam Proctoring","Computer vision pipeline that detects suspicious behavior during exam sessions and flags events for a human proctor.",["Python","OpenCV","Deep Learning"],null],
+ ["Kafka_Ecom: Real-Time Event Streaming","Distributed pipeline that ingests e-commerce transaction events with event-driven messaging, serialization and consumer worker pools feeding analytics storage.",["Apache Kafka","Python","ETL"],"Kafka_Ecom"],
+ ["Smart Urban Traffic Simulation","Multi-intersection traffic flow with priority queues, binary trees and custom linked lists, plus preemption routing that gives emergency vehicles green waves.",["C++","Data structures","OOP"],null]
+];
+var tl=[
+ ["AI & Data Engineering Trainee, DEPI","Nov 2025 to Jul 2026","Built ML pipelines covering data cleaning, automated feature engineering and cross-validation. Trained classification and regression models with Scikit-learn and TensorFlow, optimizing F1, precision and latency."],
+ ["Digital Banking Operations Intern, Mint by EGBANK","1 month","Analyzed retail onboarding workflows and digital banking systems to find customer friction points and recommend improvements."],
+ ["B.Eng. Artificial Intelligence, Galala University","Expected 2029","AI Engineering degree in progress."],
+ ["Certifications and training","","AI Professional Diploma, 170 hours (Instant Software Solutions, 2026). Data Engineering Track (DEPI / MCIT, Nov 2025 to Jul 2026). Advanced Technology Program, 1 year (DECI / MCIT)."],
+ ["Leadership","","Head of Operations, ICPC Galala University Community. Head of Event Day, TEDx Galala University, coordinating 30+ volunteers."],
+ ["Honors and competitions","","1st place, AMR Scientific Conference poster session (Galala University). 2nd place, Rally Egypt Entrepreneurship Competition (nationwide). 3rd place, RiseUp Innovation Hackathon. 5th place, Smart Healthcare Hackathon (Benha). 7th place, CU AI Nexus."]
+];
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function ini(n){var w=n.split(/[-_]/).filter(Boolean);return (w.length>1?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase()}
 var fg=document.getElementById("flagship");
@@ -48,6 +63,16 @@ more.forEach(function(p){
  mg.appendChild(a)});
 var sg=document.getElementById("skillgrid");
 Object.keys(skills).forEach(function(k){sg.appendChild(el("div","sk","<h4>"+k+"</h4><div>"+skills[k].map(function(s){return"<span>"+s+"</span>"}).join("")+"</div>"))});
+var cg=document.getElementById("cvproj");
+cvp.forEach(function(p){var a=el(p[3]?"a":"div","card reveal");if(p[3]){a.href=GH+p[3];a.target="_blank";a.rel="noopener"}
+ a.innerHTML='<div class="top"><div class="ico">'+ini(p[0])+'</div>'+(p[3]?'<span class="arrow">↗</span>':'')+'</div><h4>'+p[0]+'</h4><p>'+p[1]+'</p>'+(p[4]?'<div class="metric">★ '+p[4]+'</div>':'')+'<div class="tags">'+p[2].map(function(x){return"<span>"+x+"</span>"}).join("")+'</div>';cg.appendChild(a)});
+var plats=[["Khamsat","خمسات","https://khamsat.com/user/eng_m_abuzied","AI and data gigs in Arabic and English.","جيجات ذكاء اصطناعي وبيانات بالعربي والإنجليزي."],["Mostaql","مستقل","https://mostaql.com/u/eng_m_abuzeid","Project-based work for Arabic-speaking clients.","مشروعات للعملاء الناطقين بالعربية."],["Freelancer","Freelancer","https://www.freelancer.com/u/MohamedAshraf812","AI Engineer and data science specialist.","مهندس ذكاء اصطناعي ومتخصص علوم بيانات."],["Fiverr","Fiverr","https://www.fiverr.com/eng_m_abuzied","Profile with AI and data services.","ملف شخصي بخدمات ذكاء اصطناعي وبيانات."]];
+var pg=document.getElementById("plat");
+plats.forEach(function(p){var x=el("a","card reveal");x.href=p[2];x.target="_blank";x.rel="noopener";
+ x.innerHTML='<div class="top"><div class="ico">'+p[0].slice(0,2).toUpperCase()+'</div><span class="arrow">↗</span></div><h4 data-en="'+p[0]+'" data-ar="'+p[1]+'">'+p[0]+'</h4><p data-en="'+p[3]+'" data-ar="'+p[4]+'">'+p[3]+'</p><div class="mono">View profile</div>';pg.appendChild(x)});
+var tlEl=document.getElementById("tl");
+tl.forEach(function(t){tlEl.appendChild(el("li","reveal",'<span class="tdot"></span><h4>'+t[0]+'</h4>'+(t[1]?'<div class="when">'+t[1]+'</div>':'')+'<p>'+t[2]+'</p>'))});
+var ph=document.getElementById("photo");if(ph&&PHOTO){ph.innerHTML='<img src="'+PHOTO+'" alt="Mohamed Ashraf">'}
 document.getElementById("yr").textContent=new Date().getFullYear();
 document.querySelectorAll(".card").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
 document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;
@@ -80,27 +105,23 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function draw(){cx.cl
  requestAnimationFrame(draw)})();
 /* i18n */
 var T={
+cv_h:["Competition and training projects","مشروعات المسابقات والتدريب"],cv_sub:["From my CV.","من سيرتي الذاتية."],cta_cv:["Download CV","تحميل السيرة الذاتية"],
+nav_hire:["Hire me","وظفني"],hire_h:["Find me on freelance platforms","هتلاقيني على منصات العمل الحر"],hire_sub:["Available for AI, machine learning and data projects. Pick the platform you prefer.","متاح لمشروعات الذكاء الاصطناعي وتعلم الآلة والبيانات. اختار المنصة اللي تناسبك."],
 nav_about:["About","نبذة"],nav_projects:["Projects","المشروعات"],nav_skills:["Skills","المهارات"],nav_journey:["Journey","المسيرة"],nav_contact:["Contact","تواصل"],
 eyebrow:["Open to internships and freelance work","متاح للتدريب والعمل الحر"],hi:["Hi, I'm","أهلاً، أنا"],
-lead:["AI student at Galala University and data engineering trainee. I build retrieval systems, machine learning pipelines and streaming data projects, and I ship them with tests and clear READMEs.","طالب ذكاء اصطناعي في جامعة الجلالة ومتدرب في مسار هندسة البيانات. بابني أنظمة استرجاع وخطوط تعلم آلة ومشروعات بيانات لحظية، وبسلمها باختبارات وREADME واضح."],
-cta_work:["See my work","شوف شغلي"],st_repos:["public repositories","مستودع عام"],st_flag:["flagship projects with tests","مشروعات رئيسية باختبارات"],st_amr:["place, AMR conference","مؤتمر AMR"],st_depi:["data engineering track","مسار هندسة البيانات"],
+lead:["AI Engineering student at Galala University with data engineering training from DEPI. I build machine learning pipelines, computer vision systems and real-time streaming projects, and I have won several national competitions and hackathons.","طالب هندسة ذكاء اصطناعي في جامعة الجلالة وعندي تدريب هندسة بيانات من DEPI. بابني خطوط تعلم آلة وأنظمة رؤية حاسب ومشروعات بيانات لحظية، وكسبت مراكز في مسابقات وهاكاثونات وطنية."],
+cta_work:["See my work","شوف شغلي"],st_repos:["public repositories","مستودع عام"],st_flag:["flagship projects with tests","مشروعات رئيسية باختبارات"],st_amr:["place, AMR Scientific Conference","مؤتمر AMR العلمي"],st_depi:["competition placements","مراكز في مسابقات"],
 about_h:["Engineer who likes things that run end to end","مهندس بيحب الحاجات اللي بتشتغل من الأول للآخر"],
-about_p1:["I am a third year Artificial Intelligence student at Galala University, training on the DEPI data engineering track. My projects cover the full path: data in, model or pipeline in the middle, and an API or CLI that someone can actually use.","أنا طالب في سنة تالتة ذكاء اصطناعي في جامعة الجلالة، وبتدرب في مسار هندسة البيانات في DEPI. مشروعاتي بتغطي الطريق كله: بيانات داخلة، نموذج أو خط معالجة في النص، وواجهة API أو سطر أوامر حد يقدر يستخدمها فعلا."],
+about_p1:["I study AI Engineering at Galala University and trained in data engineering through the Digital Egypt Pioneers Initiative (DEPI). My projects cover the full path: data in, a model or pipeline in the middle, and an API or CLI that someone can actually use.","بدرس هندسة الذكاء الاصطناعي في جامعة الجلالة وتدربت على هندسة البيانات في مبادرة بناة مصر الرقمية (DEPI). مشروعاتي بتغطي الطريق كله: بيانات، نموذج أو خط معالجة، وواجهة API أو سطر أوامر حد يقدر يستخدمها."],
 about_p2:["I care about the unglamorous parts that make work trustworthy: validation, backtests against baselines, tests, and READMEs that say what is real and what is synthetic.","بهتم بالتفاصيل اللي بتخلي الشغل موثوق: فحص البيانات، اختبارات مقارنة بخطوط أساس، اختبارات الكود، وREADME بيوضح إيه الحقيقي وإيه الصناعي."],
-f_edu:["B.Sc. in progress, Artificial Intelligence, Galala University","بكالوريوس جاري، ذكاء اصطناعي، جامعة الجلالة"],f_amr:["First place at the AMR conference","المركز الأول في مؤتمر AMR"],f_nasa:["Built Codeius for NASA Space Apps Challenge 2025","بنيت Codeius لمسابقة NASA Space Apps 2025"],f_lang:["Arabic and English","عربي وإنجليزي"],
-proj_h:["Flagship projects","المشروعات الرئيسية"],proj_sub:["Each one has a README, tests and a way to run it. Synthetic data is labeled as synthetic.","كل مشروع ليه README واختبارات وطريقة تشغيل. البيانات الصناعية متوضحة إنها صناعية."],f_all:["All","الكل"],
-more_h:["More on GitHub","كمان على GitHub"],more_sub:["Course work, competitions and experiments.","مشروعات دراسة ومسابقات وتجارب."],
-skills_h:["What I work with","بشتغل بإيه"],skills_sub:["Tools I have used in the projects above.","أدوات استخدمتها في المشروعات اللي فوق."],
-j_h:["Education and milestones","التعليم والمحطات"],
-j1_t:["Artificial Intelligence, Galala University","ذكاء اصطناعي، جامعة الجلالة"],j1_p:["Third year student. Coursework in machine learning, NLP, deep learning and systems, including an operating system project written in C.","طالب في سنة تالتة. مواد في تعلم الآلة وNLP والتعلم العميق والأنظمة، منها مشروع نظام تشغيل بلغة C."],
-j2_t:["DEPI trainee, data engineering track","متدرب DEPI، مسار هندسة البيانات"],j2_p:["Training on data warehousing, pipelines and streaming. Projects include a Kafka e-commerce stream and an Airbnb prices warehouse.","تدريب على مخازن البيانات وخطوط المعالجة والبيانات اللحظية. من مشروعاتي بث بيانات تجارة إلكترونية بـ Kafka ومخزن بيانات أسعار Airbnb."],
-j3_t:["First place, AMR conference","المركز الأول، مؤتمر AMR"],j3_p:["Won first place at the AMR conference.","فزت بالمركز الأول في مؤتمر AMR."],
-j4_t:["NASA Space Apps Challenge 2025","NASA Space Apps Challenge 2025"],j4_p:["Built Codeius, a rainfall risk planner that combines NASA POWER, Open-Meteo and GIBS IMERG satellite data with an ensemble model.","بنيت Codeius، مخطط لمخاطر المطر بيجمع بيانات NASA POWER وOpen-Meteo وصور GIBS IMERG مع نموذج مجمّع."],
-c_h:["Let's build something useful","يلا نبني حاجة مفيدة"],c_p:["I am open to internships, part time roles and freelance AI and data projects. The fastest way to reach me is LinkedIn or a GitHub message.","متاح للتدريب والأدوار الجزئية ومشروعات الذكاء الاصطناعي والبيانات الحرة. أسرع طريقة للتواصل معايا هي LinkedIn أو رسالة على GitHub."],
+f_edu:["B.Eng. in Artificial Intelligence, Galala University (expected 2029)","بكالوريوس هندسة الذكاء الاصطناعي، جامعة الجلالة (متوقع 2029)"],f_amr:["1st place, AMR Scientific Conference poster session","المركز الأول، جلسة البوسترات في مؤتمر AMR العلمي"],f_nasa:["AI & Data Engineering trainee at DEPI, Nov 2025 to Jul 2026","متدرب ذكاء اصطناعي وهندسة بيانات في DEPI، نوفمبر 2025 إلى يوليو 2026"],f_lang:["Based in Cairo, Egypt. Arabic and English","القاهرة، مصر. عربي وإنجليزي"],
+proj_h:["Experience, training and honors","الخبرة والتدريب والتكريمات"],
+c_h:["Let's build something useful","يلا نبني حاجة مفيدة"],c_p:["I am open to internships, part time roles and freelance AI and data projects. Email or WhatsApp is the fastest way to reach me.","متاح للتدريب والأدوار الجزئية ومشروعات الذكاء الاصطناعي والبيانات الحرة. أسرع طريقة للتواصل هي الإيميل أو واتساب."],
 top:["Back to top ↑","للأعلى ↑"]};
 var btn=document.getElementById("lang");
 function setLang(l){lang=l;var i=l==="en"?0:1;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-i18n]").forEach(function(n){var v=T[n.dataset.i18n];if(v)n.textContent=v[i]});
+ document.querySelectorAll("[data-en]").forEach(function(n){n.textContent=n.dataset[l]});
  btn.textContent=l==="en"?"عربي":"English";document.title=l==="en"?"Mohamed Ashraf | AI & Data Engineer":"محمد أشرف | مهندس ذكاء اصطناعي وبيانات";
  ri=0;ci=0;del=false;try{localStorage.setItem("lang",l)}catch(e){}}
 btn.addEventListener("click",function(){setLang(lang==="en"?"ar":"en")});
