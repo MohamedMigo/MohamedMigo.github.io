@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Ashraf | AI &amp; Data Engineer</title>
+<meta name="description" content="Mohamed Ashraf: AI student and data engineering trainee building RAG systems, ML pipelines, computer vision and streaming data projects.">
+<meta property="og:title" content="Mohamed Ashraf | AI & Data Engineer">
+<meta property="og:description" content="RAG systems, ML pipelines, computer vision and data engineering. Open source on GitHub.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Arial' font-weight='700' fill='%2322d3ee'%3EMA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span>MA</span></a>
+  <nav>
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#projects" data-i18n="nav_projects">Projects</a>
+    <a href="#skills" data-i18n="nav_skills">Skills</a>
+    <a href="#journey" data-i18n="nav_journey">Journey</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <button class="lang" id="lang" aria-label="Switch language">عربي</button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Open to internships and freelance work</span></p>
+    <h1><span data-i18n="hi">Hi, I'm</span> <span class="grad">Mohamed Ashraf</span></h1>
+    <p class="role"><span id="typed"></span><span class="caret"></span></p>
+    <p class="lead" data-i18n="lead">AI student at Galala University and data engineering trainee. I build retrieval systems, machine learning pipelines and streaming data projects, and I ship them with tests and clear READMEs.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects" data-i18n="cta_work">See my work</a>
+      <a class="btn ghost" href="https://github.com/MohamedMigo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/mohamedabuzeid" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="23">0</b><span data-i18n="st_repos">public repositories</span></div>
+      <div class="stat"><b data-count="8">0</b><span data-i18n="st_flag">flagship projects with tests</span></div>
+      <div class="stat"><b>1st</b><span data-i18n="st_amr">place, AMR conference</span></div>
+      <div class="stat"><b>DEPI</b><span data-i18n="st_depi">data engineering track</span></div>
+    </div>
+  </div>
+  <a class="scroll" href="#about" aria-label="Scroll down"><i></i></a>
+</section>
+
+<section id="about" class="sec">
+  <div class="wrap two">
+    <div class="reveal">
+      <p class="kicker">01 / <span data-i18n="nav_about">About</span></p>
+      <h2 data-i18n="about_h">Engineer who likes things that run end to end</h2>
+    </div>
+    <div class="reveal">
+      <p data-i18n="about_p1">I am a third year Artificial Intelligence student at Galala University, training on the DEPI data engineering track. My projects cover the full path: data in, model or pipeline in the middle, and an API or CLI that someone can actually use.</p>
+      <p data-i18n="about_p2">I care about the unglamorous parts that make work trustworthy: validation, backtests against baselines, tests, and READMEs that say what is real and what is synthetic.</p>
+      <ul class="facts">
+        <li><i>◆</i><span data-i18n="f_edu">B.Sc. in progress, Artificial Intelligence, Galala University</span></li>
+        <li><i>★</i><span data-i18n="f_amr">First place at the AMR conference</span></li>
+        <li><i>◉</i><span data-i18n="f_nasa">Built Codeius for NASA Space Apps Challenge 2025</span></li>
+        <li><i>◎</i><span data-i18n="f_lang">Arabic and English</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="sec">
+  <div class="wrap">
+    <div class="reveal head">
+      <p class="kicker">02 / <span data-i18n="nav_projects">Projects</span></p>
+      <h2 data-i18n="proj_h">Flagship projects</h2>
+      <p class="sub" data-i18n="proj_sub">Each one has a README, tests and a way to run it. Synthetic data is labeled as synthetic.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="chip on" data-f="all" data-i18n="f_all">All</button>
+      <button class="chip" data-f="llm">RAG &amp; Agents</button>
+      <button class="chip" data-f="ml">Machine Learning</button>
+      <button class="chip" data-f="data">Data Engineering</button>
+      <button class="chip" data-f="nlp">NLP &amp; Vision</button>
+    </div>
+    <div class="grid" id="flagship"></div>
+
+    <div class="reveal head more-h">
+      <h3 data-i18n="more_h">More on GitHub</h3>
+      <p class="sub" data-i18n="more_sub">Course work, competitions and experiments.</p>
+    </div>
+    <div class="grid small" id="more"></div>
+  </div>
+</section>
+
+<section id="skills" class="sec">
+  <div class="wrap">
+    <div class="reveal head">
+      <p class="kicker">03 / <span data-i18n="nav_skills">Skills</span></p>
+      <h2 data-i18n="skills_h">What I work with</h2>
+      <p class="sub" data-i18n="skills_sub">Tools I have used in the projects above.</p>
+    </div>
+    <div class="skills reveal" id="skillgrid"></div>
+  </div>
+</section>
+
+<section id="journey" class="sec">
+  <div class="wrap">
+    <div class="reveal head">
+      <p class="kicker">04 / <span data-i18n="nav_journey">Journey</span></p>
+      <h2 data-i18n="j_h">Education and milestones</h2>
+    </div>
+    <ol class="timeline">
+      <li class="reveal"><span class="tdot"></span><h4 data-i18n="j1_t">Artificial Intelligence, Galala University</h4><p data-i18n="j1_p">Third year student. Coursework in machine learning, NLP, deep learning and systems, including an operating system project written in C.</p></li>
+      <li class="reveal"><span class="tdot"></span><h4 data-i18n="j2_t">DEPI trainee, data engineering track</h4><p data-i18n="j2_p">Training on data warehousing, pipelines and streaming. Projects include a Kafka e-commerce stream and an Airbnb prices warehouse.</p></li>
+      <li class="reveal"><span class="tdot"></span><h4 data-i18n="j3_t">First place, AMR conference</h4><p data-i18n="j3_p">Won first place at the AMR conference.</p></li>
+      <li class="reveal"><span class="tdot"></span><h4 data-i18n="j4_t">NASA Space Apps Challenge 2025</h4><p data-i18n="j4_p">Built Codeius, a rainfall risk planner that combines NASA POWER, Open-Meteo and GIBS IMERG satellite data with an ensemble model.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact" class="sec">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2 data-i18n="c_h">Let's build something useful</h2>
+      <p data-i18n="c_p">I am open to internships, part time roles and freelance AI and data projects. The fastest way to reach me is LinkedIn or a GitHub message.</p>
+      <div class="cta center">
+        <a class="btn primary" href="https://www.linkedin.com/in/mohamedabuzeid" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://github.com/MohamedMigo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><span>© <span id="yr"></span> Mohamed Ashraf</span><a href="#top" data-i18n="top">Back to top ↑</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
