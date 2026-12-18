@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "read-excel-file": "9.3.29"
+  }
+}

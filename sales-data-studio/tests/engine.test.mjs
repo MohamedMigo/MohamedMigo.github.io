@@ -23,3 +23,17 @@ test('generated sample is repeatable, exports neutralize spreadsheet formulas',(
  const one=toCSV([{product:'=HYPERLINK("x")',order_id:' @formula'}],['product','order_id']);assert.match(one,/"'=HYPERLINK/);assert.match(one,/' @formula/);
  assert.equal(parseCSV(toCSV(r.rows,[...fields,'revenue'])).length,421);
 });
+test('batch isolates invalid and blank files, handles cross-file duplicate traces',async()=>{
+ const {cleanBatch}=await import('../engine.mjs');
+ const r=cleanBatch([
+ {name:'first.csv',text:csv(['','2026-02-01,AA,Faucet,Home,Cairo,2,12.5','2026-02-01,AQ,Tap,Home,Cairo,٣,١٢٫٥'])},
+ {name:'second.csv',text:csv(['','2026-02-01,AA,Faucet,Home,Cairo,2,12.5','2026-02-29,XX,Lamp,Home,Cairo,2,12.5'])},
+ {name:'empty.csv',text:'\n\n'},
+ {name:'header-only.csv',text:csv([])},
+ {name:'ambiguous.csv',text:'date,order_id,product,category,region,units,unit_price,quantity\n2026-03-01,Z,Lamp,Home,Cairo,2,12,2'}
+ ]);
+ // The fixture helper adds a newline before records; the blank record counts as CSV record 2.
+ assert.equal(r.rows[0].source_record,3);assert.equal(r.rows[1].revenue,37.5);
+ assert.deepEqual([r.duplicates,r.rejected,r.fileIssues,r.input],[1,1,3,4]);
+ assert.deepEqual(r.issues.slice(0,2).map(x=>[x.source_file,x.record,x.reason]),[['second.csv',3,'duplicate'],['second.csv',4,'date']]);assert.match(r.issues.at(-1).detail,/Ambiguous columns/);
+});
