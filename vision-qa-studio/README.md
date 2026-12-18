@@ -1,6 +1,6 @@
 # Vision QA Studio
 
-[Live demo](https://mohamedmigo.github.io/vision-qa-studio/) · AI-assisted portfolio demo; not client work.
+[Live demo](https://mohamedmigo.github.io/vision-qa-studio/) · Portfolio demo; not client work.
 
 A browser-local, reference-based quality-inspection demo for benign cosmetic changes on manufactured parts. It compares a registered reference and inspection image, highlights distinct changed areas, and makes the sensitivity trade-off measurable on a labeled synthetic suite.
 
